@@ -1,0 +1,127 @@
+<resources>
+    <string name="app_name">OpenFlow</string>
+    <string name="ime_label">OpenFlow</string>
+
+    <!-- Header -->
+    <string name="hero_subtitle">100% offline keyboard &amp; voice dictation · Zero INTERNET</string>
+    <string name="badge_offline">Offline Verified · No Internet Permission</string>
+
+    <!-- Section Titles -->
+    <string name="section_setup">Setup Checklist</string>
+    <string name="section_dictation">Dictation</string>
+    <string name="section_typing">Typing &amp; Look</string>
+    <string name="section_feedback">Feedback</string>
+    <string name="section_sandbox">Live Test Sandbox</string>
+
+    <!-- Setup Checklist Rows -->
+    <string name="row_enable_keyboard">Enable Keyboard</string>
+    <string name="row_enable_keyboard_enabled">Enabled in Android Settings</string>
+    <string name="row_enable_keyboard_needed">Tap to turn on OpenFlow</string>
+
+    <string name="row_select_keyboard">Select Keyboard</string>
+    <string name="row_select_keyboard_desc">Switch input method to OpenFlow</string>
+
+    <string name="row_mic_access">Microphone Access</string>
+    <string name="row_mic_granted">Granted · audio stays on device</string>
+    <string name="row_mic_needed">Required for offline 16 kHz capture</string>
+
+    <string name="row_engine_status">Offline Engine Status</string>
+    <string name="engine_checking">Checking local TinyASR models…</string>
+    <string name="engine_ready">Ready · %1$s · TinyASR Linked</string>
+    <string name="engine_model_ready_pending_lib">Model ready (%1$s) · libtinyasr.so built by CI</string>
+    <string name="engine_missing_model">No .tzf language pack found in files/models</string>
+    <string name="engine_error">Model error: %1$s</string>
+
+    <string name="action_enable">Enable</string>
+    <string name="action_select">Select</string>
+    <string name="action_grant">Allow</string>
+    <string name="action_settings">Settings</string>
+    <string name="action_done">Done</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_switch_keyboard">Switch Keyboard</string>
+
+    <!-- Dictation Settings -->
+    <string name="row_default_mode">Default Mode</string>
+    <string name="mode_tap">Tap</string>
+    <string name="mode_hold">Hold</string>
+    <string name="row_smart_cleanup">Smart Cleanup</string>
+    <string name="row_smart_cleanup_sub">Removes fillers, stutters &amp; fixes corrections</string>
+    <string name="row_languages">Languages</string>
+    <string name="row_pause_auto_stop">Pause Auto-Stop</string>
+    <string name="row_wave_style">Wave Style</string>
+
+    <!-- Typing & Look -->
+    <string name="row_theme">Theme</string>
+    <string name="theme_cream">Cream</string>
+    <string name="theme_darkmatter">Darkmatter</string>
+    <string name="row_match_dark_mode">Match Dark Mode</string>
+    <string name="row_match_dark_mode_sub">Follow Android system light/dark setting</string>
+    <string name="row_keyboard_size">Keyboard Size</string>
+    <string name="row_number_row">Number Row</string>
+    <string name="row_number_row_sub">Show 1–0 row above QWERTY keys</string>
+
+    <!-- Feedback -->
+    <string name="row_haptics">Haptics</string>
+    <string name="row_sounds">Sounds</string>
+    <string name="row_sound_softness">Sound Softness</string>
+
+    <!-- Sandbox -->
+    <string name="sandbox_hint">Tap here to test typing, spacebar cursor-slide, and offline voice dictation…</string>
+
+    <!-- Languages -->
+    <string name="lang_english">English</string>
+    <string name="lang_spanish">Spanish</string>
+    <string name="lang_french">French</string>
+    <string name="lang_german">German</string>
+    <string name="lang_italian">Italian</string>
+    <string name="lang_portuguese">Portuguese</string>
+    <string name="lang_dutch">Dutch</string>
+    <string name="lang_polish">Polish</string>
+    <string name="lang_russian">Russian</string>
+    <string name="lang_ukrainian">Ukrainian</string>
+
+    <!-- IME Top Dictation Bar & Status -->
+    <string name="ime_status_tap">Tap voice to speak</string>
+    <string name="ime_status_hold">Hold voice to speak</string>
+    <string name="ime_status_listening">Listening · %1$s</string>
+    <string name="ime_status_transcribing">Polishing locally…</string>
+    <string name="ime_status_inserted">Inserted (%1$d ms)</string>
+    <string name="ime_status_inserted_short">Inserted</string>
+    <string name="ime_status_no_speech">No speech detected</string>
+    <string name="ime_status_mic_needed">Allow microphone in OpenFlow</string>
+    <string name="ime_status_model_missing">Add TinyASR .tzf pack in OpenFlow</string>
+    <string name="ime_status_lib_pending">libtinyasr.so not bundled yet</string>
+    <string name="ime_undo">Undo</string>
+    <string name="ime_raw">Raw</string>
+    <string name="ime_polished">Fix</string>
+    <string name="ime_insert">Insert</string>
+    <string name="ime_discard">Discard</string>
+    <string name="ime_space">space</string>
+
+    <!-- New Settings & Model Importer -->
+    <string name="action_import_pack">Import</string>
+    <string name="action_add">Add</string>
+    <string name="model_import_hint">Import a local .tzf language pack or .onnx Silero VAD file (zero internet).</string>
+    <string name="model_import_success">Imported %1$s (%2$s)</string>
+    <string name="row_preview_before_insert">Preview Before Insert</string>
+    <string name="row_preview_before_insert_sub">Review Raw or Polished text before committing</string>
+    <string name="row_personal_dictionary">Personal Dictionary</string>
+    <string name="dict_hint">Add name or jargon…</string>
+    <string name="row_auto_cap">Auto-Capitalize</string>
+    <string name="row_auto_cap_sub">Capitalize start of sentences automatically</string>
+    <string name="row_double_space">Double-Space Period</string>
+    <string name="row_double_space_sub">Tap spacebar twice to insert a period</string>
+    <string name="row_swipe_delete">Backspace Swipe-Delete</string>
+    <string name="row_swipe_delete_sub">Slide left on ⌫ to erase whole words</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_app_icon">OpenFlow logo</string>
+    <string name="cd_voice_button">Voice dictation button</string>
+    <string name="cd_voice_stop">Stop dictation</string>
+    <string name="cd_switch_keyboard">Switch keyboard</string>
+    <string name="cd_open_tools">Open keyboard settings</string>
+    <string name="cd_clipboard">Open local clipboard</string>
+    <string name="cd_undo">Undo last dictated phrase</string>
+    <string name="cd_status_icon">Status icon</string>
+    <string name="cd_wave_preview">Live wave style preview</string>
+</resources>

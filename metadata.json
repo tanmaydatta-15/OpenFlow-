@@ -1,0 +1,6 @@
+{
+  "name": "OpenFlow",
+  "description": "Standalone 100% offline Android keyboard and voice-typing IME with Cream & Darkmatter themes, live animated waves, smart text cleanup, and TinyASR native bridge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
