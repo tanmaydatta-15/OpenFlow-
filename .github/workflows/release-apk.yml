@@ -42,7 +42,7 @@ jobs:
           ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/28.2.13676358
         run: |
           rm -rf /tmp/tinyasr app/src/main/cpp/tinyasr
-          git clone --depth 1 https://github.com/TelegramMessenger/TinyASR.git /tmp/tinyasr
+          git clone --depth 1 https://github.com/dkaraush/tinyasr.git /tmp/tinyasr
 
           mkdir -p app/src/main/cpp/tinyasr/include app/src/main/jniLibs/arm64-v8a
           if [ -d /tmp/tinyasr/include ]; then

@@ -2,7 +2,7 @@
 
 Standalone, 100% offline-first Android keyboard (`InputMethodService`) and voice-typing IME built with pure Android Views/XML (`arm64-v8a`, `minSdk 26`, `targetSdk 35`, R8 minified & resource-shrunk).
 
-Repository: <https://github.com/tanmaydatta-15/OpenFlow>
+Repository: <https://github.com/tanmaydatta-15/OpenFlow->
 
 ## Privacy Guarantee
 
@@ -43,9 +43,9 @@ Release APKs (`OpenFlow-arm64-v8a.apk`) are built automatically via GitHub Actio
 If you are working from an existing local checkout, point `origin` to the OpenFlow repository:
 
 ```bash
-git remote set-url origin https://github.com/tanmaydatta-15/OpenFlow.git
+git remote set-url origin https://github.com/tanmaydatta-15/OpenFlow-.git
 ```
 
 ## License
 
-See repository settings on [GitHub](https://github.com/tanmaydatta-15/OpenFlow) for licensing details.
+See repository settings on [GitHub](https://github.com/tanmaydatta-15/OpenFlow-) for licensing details.
