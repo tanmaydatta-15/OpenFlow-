@@ -29,6 +29,12 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".OnboardingActivity"
+            android:exported="false"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.OpenWhispr" />
+
         <service
             android:name=".ime.OpenWhisprIMEService"
             android:exported="true"

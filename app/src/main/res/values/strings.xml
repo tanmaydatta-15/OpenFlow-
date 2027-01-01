@@ -124,4 +124,57 @@
     <string name="cd_undo">Undo last dictated phrase</string>
     <string name="cd_status_icon">Status icon</string>
     <string name="cd_wave_preview">Live wave style preview</string>
+
+    <!-- Redesigned Grouped Settings Sections -->
+    <string name="section_appearance">Appearance</string>
+    <string name="section_language_typing">Language &amp; Typing</string>
+    <string name="section_dictation_tinyasr">Dictation (TinyASR)</string>
+    <string name="section_sounds_haptics">Sounds &amp; Haptics</string>
+    <string name="section_setup_onboarding">Keyboard Setup</string>
+    <string name="row_sound_on_keypress">Sound on Keypress</string>
+    <string name="row_haptics_on_keypress">Haptics on Keypress</string>
+    <string name="row_auto_capitalization">Auto-Capitalization</string>
+    <string name="row_mic_status">Microphone Status</string>
+    <string name="status_allowed">Allowed</string>
+    <string name="mode_tap_full">Tap to Speak</string>
+    <string name="mode_hold_full">Hold to Speak</string>
+    <string name="row_import_model">Import TinyASR Model Pack</string>
+    <string name="row_replay_onboarding">Replay Onboarding</string>
+    <string name="row_replay_onboarding_sub">Walk through language, privacy, theme, and wave setup</string>
+    <string name="action_replay">Open</string>
+    <string name="action_switch">Switch</string>
+    <string name="sandbox_placeholder">Start typing or tap the wave icon to dictate…</string>
+    <string name="dict_empty_hint">No custom terms yet</string>
+    <string name="models_none_short">No local pack imported</string>
+
+    <!-- 6-Step Guided Onboarding -->
+    <string name="ob_back">Back</string>
+    <string name="ob_continue">Continue</string>
+    <string name="ob_finish">Start Typing</string>
+    <string name="ob_skip">Skip</string>
+    <string name="ob_step_label">Step %1$d of 6</string>
+
+    <string name="ob_lang_title">Choose your language</string>
+    <string name="ob_lang_sub">Used for offline TinyASR transcription and keyboard subtype.</string>
+
+    <string name="ob_privacy_title">Private by design</string>
+    <string name="ob_privacy_body">No permission to use the internet — everything stays on your device.</string>
+    <string name="ob_privacy_point_1">Zero network access enforced at the Android manifest level</string>
+    <string name="ob_privacy_point_2">Keystrokes, clipboard history, and audio never leave your phone</string>
+    <string name="ob_privacy_point_3">Bring your own local .tzf or .onnx TinyASR language pack</string>
+
+    <string name="ob_look_title">Choose a look</string>
+    <string name="ob_look_sub">Switch anytime or follow Android Dark Mode automatically.</string>
+    <string name="ob_look_cream_sub">Warm paper</string>
+    <string name="ob_look_dark_sub">Pure OLED black</string>
+
+    <string name="ob_enable_title">Turn on OpenFlow</string>
+    <string name="ob_enable_sub">Enable OpenFlow in Android Settings, then select it as your active keyboard.</string>
+
+    <string name="ob_mic_title">Allow microphone</string>
+    <string name="ob_mic_sub">Required only when you tap or hold the wave icon to dictate offline at 16 kHz.</string>
+    <string name="ob_mic_allowed_note">Microphone access is ready on this device.</string>
+
+    <string name="ob_wave_title">Choose your wave</string>
+    <string name="ob_wave_sub">The top bar smoothly morphs into this live waveform while you speak.</string>
 </resources>

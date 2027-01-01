@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/mainScrollView"
     android:layout_width="match_parent"
@@ -11,312 +11,743 @@
         android:id="@+id/mainContentContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingStart="16dp"
-        android:paddingTop="20dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="36dp">
+        android:paddingStart="20dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="40dp">
 
+        <!-- Minimal Editorial Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:maxWidth="600dp"
-            android:orientation="vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
 
-            <!-- Header -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvAppTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="-0.02"
+                    android:text="@string/app_name"
+                    android:textSize="30sp" />
+
+                <TextView
+                    android:id="@+id/tvHeroSubtitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/hero_subtitle"
+                    android:textSize="13.5sp" />
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/ivHeaderShield"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:contentDescription="@string/badge_offline"
+                android:src="@drawable/ic_shield_offline" />
+        </LinearLayout>
+
+        <!-- 1. APPEARANCE -->
+        <TextView
+            android:id="@+id/hdrAppearance"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06"
+            android:text="@string/section_appearance"
+            android:textAllCaps="true"
+            android:textSize="11.5sp" />
+
+        <LinearLayout
+            android:id="@+id/cardAppearance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <!-- Theme Selector -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="4dp"
-                android:paddingEnd="4dp"
-                android:paddingBottom="8dp">
+                android:minHeight="60dp"
+                android:orientation="horizontal">
 
-                <ImageView
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
-                    android:contentDescription="@string/cd_app_icon"
-                    android:src="@mipmap/ic_launcher_round" />
-
-                <LinearLayout
+                <TextView
+                    android:id="@+id/tvThemeLabel"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
                     android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:fontFamily="sans-serif"
+                    android:text="@string/row_theme"
+                    android:textSize="15.5sp" />
+
+                <LinearLayout
+                    android:id="@+id/themeSegmentContainer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="3dp">
 
                     <TextView
-                        android:id="@+id/tvAppTitle"
+                        android:id="@+id/btnThemeCream"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:letterSpacing="-0.025"
-                        android:text="@string/app_name"
-                        android:textSize="28sp"
-                        android:textStyle="bold" />
+                        android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:minWidth="68dp"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="@string/theme_cream"
+                        android:textSize="12.5sp" />
 
                     <TextView
-                        android:id="@+id/tvHeroSubtitle"
+                        android:id="@+id/btnThemeDarkmatter"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="1dp"
-                        android:text="@string/hero_subtitle"
+                        android:layout_height="match_parent"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:minWidth="84dp"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:text="@string/theme_darkmatter"
                         android:textSize="12.5sp" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Offline Verified Badge -->
+            <View android:id="@+id/divApp1" android:layout_width="match_parent" android:layout_height="0.5dp" />
+
+            <!-- Match Dark Mode -->
             <LinearLayout
-                android:id="@+id/offlineBadge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="4dp"
-                android:layout_marginTop="6dp"
-                android:layout_marginBottom="20dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="12dp"
-                android:paddingTop="6dp"
-                android:paddingEnd="14dp"
-                android:paddingBottom="6dp">
-
-                <ImageView
-                    android:layout_width="15dp"
-                    android:layout_height="15dp"
-                    android:contentDescription="@string/cd_status_icon"
-                    android:src="@drawable/ic_shield_offline"
-                    app:tint="@color/ow_success" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="7dp"
-                    android:text="@string/badge_offline"
-                    android:textColor="@color/ow_success"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- SECTION 1: Setup Checklist -->
-            <TextView
-                android:id="@+id/hdrSetup"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_marginBottom="6dp"
-                android:letterSpacing="0.05"
-                android:text="@string/section_setup"
-                android:textAllCaps="true"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:id="@+id/cardSetup"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="22dp"
+                android:gravity="center_vertical"
+                android:minHeight="60dp"
+                android:orientation="horizontal"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvMatchDarkLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/row_match_dark_mode"
+                        android:textSize="15.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvMatchDarkSub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/row_match_dark_mode_sub"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchMatchDarkMode"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp" />
+            </LinearLayout>
+
+            <View android:id="@+id/divApp2" android:layout_width="match_parent" android:layout_height="0.5dp" />
+
+            <!-- Keyboard Size Slider -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:paddingStart="16dp"
-                android:paddingTop="4dp"
-                android:paddingEnd="16dp"
-                android:paddingBottom="4dp">
+                android:paddingTop="12dp"
+                android:paddingBottom="6dp">
 
-                <!-- Enable Keyboard -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="60dp"
-                    android:orientation="horizontal"
-                    android:paddingTop="8dp"
-                    android:paddingBottom="8dp">
+                    android:orientation="horizontal">
 
-                    <ImageView
-                        android:id="@+id/ivEnableIcon"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:contentDescription="@string/cd_status_icon"
-                        android:src="@drawable/ic_keyboard_switch" />
-
-                    <LinearLayout
+                    <TextView
+                        android:id="@+id/tvSizeLabel"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
-                        android:layout_marginEnd="10dp"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:fontFamily="sans-serif"
+                        android:text="@string/row_keyboard_size"
+                        android:textSize="15.5sp" />
 
-                        <TextView
-                            android:id="@+id/tvEnableTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_enable_keyboard"
-                            android:textSize="15.5sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvEnableSub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_enable_keyboard_needed"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnEnableKeyboard"
-                        style="@style/Widget.Material3.Button.TonalButton"
+                    <TextView
+                        android:id="@+id/tvSizeValue"
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:minHeight="48dp"
-                        android:text="@string/action_enable"
-                        android:textSize="13sp"
-                        app:cornerRadius="12dp" />
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="100%"
+                        android:textSize="13.5sp" />
                 </LinearLayout>
 
-                <View
-                    android:id="@+id/divSetup1"
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderKeyboardSize"
                     android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginStart="36dp" />
+                    android:layout_height="wrap_content"
+                    android:stepSize="5"
+                    android:value="100"
+                    android:valueFrom="85"
+                    android:valueTo="120" />
+            </LinearLayout>
+        </LinearLayout>
 
-                <!-- Select Keyboard -->
+        <!-- 2. LANGUAGE & TYPING -->
+        <TextView
+            android:id="@+id/hdrLanguageTyping"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06"
+            android:text="@string/section_language_typing"
+            android:textAllCaps="true"
+            android:textSize="11.5sp" />
+
+        <LinearLayout
+            android:id="@+id/cardLanguageTyping"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <!-- Languages Row (opens calm single-choice picker) -->
+            <LinearLayout
+                android:id="@+id/rowLanguages"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="58dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvLanguagesLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/row_languages"
+                    android:textSize="15.5sp" />
+
+                <TextView
+                    android:id="@+id/tvSelectedLanguageValue"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="4dp"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/lang_english"
+                    android:textSize="14.5sp" />
+
+                <ImageView
+                    android:id="@+id/ivLangChevron"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
+
+            <View android:id="@+id/divTyp1" android:layout_width="match_parent" android:layout_height="0.5dp" />
+
+            <!-- Number Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="58dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvNumberRowLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/row_number_row"
+                    android:textSize="15.5sp" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchNumberRow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp" />
+            </LinearLayout>
+
+            <View android:id="@+id/divTyp2" android:layout_width="match_parent" android:layout_height="0.5dp" />
+
+            <!-- Auto-Capitalization -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="58dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvAutoCapLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/row_auto_capitalization"
+                    android:textSize="15.5sp" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchAutoCap"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp" />
+            </LinearLayout>
+
+            <View android:id="@+id/divTyp3" android:layout_width="match_parent" android:layout_height="0.5dp" />
+
+            <!-- Double-Space Period -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="58dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvDoubleSpaceLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/row_double_space"
+                    android:textSize="15.5sp" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchDoubleSpace"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp" />
+            </LinearLayout>
+
+            <View android:id="@+id/divTyp4" android:layout_width="match_parent" android:layout_height="0.5dp" />
+
+            <!-- Backspace Swipe-Delete -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="58dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvSwipeDeleteLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/row_swipe_delete"
+                    android:textSize="15.5sp" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchSwipeDelete"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp" />
+            </LinearLayout>
+
+            <View android:id="@+id/divTyp5" android:layout_width="match_parent" android:layout_height="0.5dp" />
+
+            <!-- Personal Dictionary -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="12dp"
+                android:paddingBottom="14dp">
+
+                <TextView
+                    android:id="@+id/tvDictionaryLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/row_personal_dictionary"
+                    android:textSize="15.5sp" />
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
                     android:gravity="center_vertical"
-                    android:minHeight="60dp"
-                    android:orientation="horizontal"
-                    android:paddingTop="8dp"
-                    android:paddingBottom="8dp">
+                    android:orientation="horizontal">
 
-                    <ImageView
-                        android:id="@+id/ivSelectIcon"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:contentDescription="@string/cd_status_icon"
-                        android:src="@drawable/ic_language" />
-
-                    <LinearLayout
+                    <EditText
+                        android:id="@+id/etDictTerm"
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
-                        android:layout_marginEnd="10dp"
+                        android:layout_height="44dp"
                         android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvSelectTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_select_keyboard"
-                            android:textSize="15.5sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvSelectSub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_select_keyboard_desc"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
+                        android:background="@android:color/transparent"
+                        android:fontFamily="sans-serif"
+                        android:hint="@string/dict_hint"
+                        android:imeOptions="actionDone"
+                        android:importantForAutofill="no"
+                        android:inputType="textCapWords"
+                        android:maxLines="1"
+                        android:textSize="14.5sp" />
 
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnSelectKeyboard"
-                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:id="@+id/btnAddDictTerm"
+                        style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:minHeight="48dp"
-                        android:text="@string/action_select"
-                        android:textSize="13sp"
-                        app:cornerRadius="12dp" />
+                        android:layout_height="48dp"
+                        android:minWidth="56dp"
+                        android:text="@string/action_add" />
                 </LinearLayout>
 
-                <View
-                    android:id="@+id/divSetup2"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginStart="36dp" />
-
-                <!-- Microphone Access -->
-                <LinearLayout
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/dictionaryChipGroup"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="60dp"
+                    android:layout_marginTop="4dp"
+                    app:chipSpacingHorizontal="6dp"
+                    app:chipSpacingVertical="4dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 3. DICTATION (TINYASR) -->
+        <TextView
+            android:id="@+id/hdrDictation"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06"
+            android:text="@string/section_dictation_tinyasr"
+            android:textAllCaps="true"
+            android:textSize="11.5sp" />
+
+        <LinearLayout
+            android:id="@+id/cardDictation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <!-- Default Mode -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp">
+
+                <TextView
+                    android:id="@+id/tvModeLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/row_default_mode"
+                    android:textSize="15.5sp" />
+
+                <LinearLayout
+                    android:id="@+id/modeSegmentContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="10dp"
                     android:orientation="horizontal"
-                    android:paddingTop="8dp"
-                    android:paddingBottom="8dp">
+                    android:padding="3dp">
 
-                    <ImageView
-                        android:id="@+id/ivMicIcon"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:contentDescription="@string/cd_status_icon"
-                        android:src="@drawable/ic_whispr_voice" />
-
-                    <LinearLayout
+                    <TextView
+                        android:id="@+id/btnModeTap"
                         android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
-                        android:layout_marginEnd="10dp"
+                        android:layout_height="match_parent"
                         android:layout_weight="1"
-                        android:orientation="vertical">
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="@string/mode_tap_full"
+                        android:textSize="13sp" />
 
-                        <TextView
-                            android:id="@+id/tvMicTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_mic_access"
-                            android:textSize="15.5sp"
-                            android:textStyle="bold" />
+                    <TextView
+                        android:id="@+id/btnModeHold"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="@string/mode_hold_full"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
 
-                        <TextView
-                            android:id="@+id/tvMicSub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_mic_needed"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
+            <View android:id="@+id/divDict1" android:layout_width="match_parent" android:layout_height="0.5dp" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnMicAccess"
-                        style="@style/Widget.Material3.Button.TonalButton"
+            <!-- Wave Style + Live Preview -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="12dp"
+                android:paddingBottom="14dp">
+
+                <TextView
+                    android:id="@+id/tvWaveLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/row_wave_style"
+                    android:textSize="15.5sp" />
+
+                <com.tanmaydatta.openwhispr.ui.VoiceWaveView
+                    android:id="@+id/wavePreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginTop="10dp"
+                    android:contentDescription="@string/cd_wave_preview" />
+
+                <LinearLayout
+                    android:id="@+id/waveSegmentContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="36dp"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal"
+                    android:padding="3dp">
+
+                    <TextView
+                        android:id="@+id/btnSetWaveSquiggles"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="Squiggles"
+                        android:textSize="11.5sp" />
+
+                    <TextView
+                        android:id="@+id/btnSetWaveCursive"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="Cursive"
+                        android:textSize="11.5sp" />
+
+                    <TextView
+                        android:id="@+id/btnSetWaveScript"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="Script"
+                        android:textSize="11.5sp" />
+
+                    <TextView
+                        android:id="@+id/btnSetWaveRibbon"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="Ribbon"
+                        android:textSize="11.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View android:id="@+id/divDict2" android:layout_width="match_parent" android:layout_height="0.5dp" />
+
+            <!-- Pause Auto-Stop -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="12dp"
+                android:paddingBottom="6dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvPauseLabel"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/row_pause_auto_stop"
+                        android:textSize="15.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvPauseValue"
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:minHeight="48dp"
-                        android:text="@string/action_grant"
-                        android:textSize="13sp"
-                        app:cornerRadius="12dp" />
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="1.5s"
+                        android:textSize="13.5sp" />
                 </LinearLayout>
 
-                <View
-                    android:id="@+id/divSetup3"
+                <com.google.android.material.slider.Slider
+                    android:id="@+id/sliderPauseAutoStop"
                     android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginStart="36dp" />
+                    android:layout_height="wrap_content"
+                    android:stepSize="0.5"
+                    android:value="1.5"
+                    android:valueFrom="0.5"
+                    android:valueTo="3.0" />
+            </LinearLayout>
 
-                <!-- Offline Engine Status -->
+            <View android:id="@+id/divDict3" android:layout_width="match_parent" android:layout_height="0.5dp" />
+
+            <!-- Smart Cleanup -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="60dp"
+                android:orientation="horizontal"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvCleanupLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/row_smart_cleanup"
+                        android:textSize="15.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvCleanupSub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/row_smart_cleanup_sub"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchSmartCleanup"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp" />
+            </LinearLayout>
+
+            <View android:id="@+id/divDict4" android:layout_width="match_parent" android:layout_height="0.5dp" />
+
+            <!-- Preview Before Insert -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="60dp"
+                android:orientation="horizontal"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvPreviewSettingLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/row_preview_before_insert"
+                        android:textSize="15.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvPreviewSettingSub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/row_preview_before_insert_sub"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchPreviewBeforeInsert"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp" />
+            </LinearLayout>
+
+            <View android:id="@+id/divDict5" android:layout_width="match_parent" android:layout_height="0.5dp" />
+
+            <!-- Import TinyASR Model Pack -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingTop="12dp"
+                android:paddingBottom="12dp">
+
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="60dp"
-                    android:orientation="horizontal"
-                    android:paddingTop="8dp"
-                    android:paddingBottom="10dp">
-
-                    <ImageView
-                        android:id="@+id/ivEngineIcon"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:contentDescription="@string/cd_status_icon"
-                        android:src="@drawable/ic_shield_offline" />
+                    android:orientation="horizontal">
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
                         android:layout_marginEnd="10dp"
                         android:layout_weight="1"
                         android:orientation="vertical">
@@ -325,795 +756,132 @@
                             android:id="@+id/tvEngineTitle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/row_engine_status"
-                            android:textSize="15.5sp"
-                            android:textStyle="bold" />
+                            android:fontFamily="sans-serif"
+                            android:text="@string/row_import_model"
+                            android:textSize="15.5sp" />
 
                         <TextView
                             android:id="@+id/tvEngineSub"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="sans-serif"
                             android:text="@string/engine_checking"
                             android:textSize="12.5sp" />
                     </LinearLayout>
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnImportModel"
-                        style="@style/Widget.Material3.Button.TonalButton"
+                        style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
-                        android:minHeight="48dp"
-                        android:text="@string/action_import_pack"
-                        android:textSize="13sp"
-                        app:cornerRadius="12dp" />
+                        android:layout_height="48dp"
+                        android:minWidth="64dp"
+                        android:text="@string/action_import_pack" />
                 </LinearLayout>
-
-                <TextView
-                    android:id="@+id/tvModelImportHint"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="36dp"
-                    android:layout_marginBottom="6dp"
-                    android:text="@string/model_import_hint"
-                    android:textSize="11.5sp" />
 
                 <com.google.android.material.chip.ChipGroup
                     android:id="@+id/installedModelsChipGroup"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="36dp"
-                    android:layout_marginBottom="8dp" />
+                    android:layout_marginTop="4dp"
+                    app:chipSpacingHorizontal="6dp"
+                    app:chipSpacingVertical="4dp" />
             </LinearLayout>
 
-            <!-- SECTION 2: Dictation -->
-            <TextView
-                android:id="@+id/hdrDictation"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_marginBottom="6dp"
-                android:letterSpacing="0.05"
-                android:text="@string/section_dictation"
-                android:textAllCaps="true"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+            <View android:id="@+id/divDict6" android:layout_width="match_parent" android:layout_height="0.5dp" />
 
+            <!-- Microphone Status -->
             <LinearLayout
-                android:id="@+id/cardDictation"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="22dp"
-                android:orientation="vertical"
-                android:paddingStart="16dp"
-                android:paddingTop="8dp"
-                android:paddingEnd="16dp"
-                android:paddingBottom="12dp">
+                android:gravity="center_vertical"
+                android:minHeight="58dp"
+                android:orientation="horizontal">
 
-                <!-- Default Mode -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="52dp"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tvModeLabel"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/row_default_mode"
-                        android:textSize="15.5sp"
-                        android:textStyle="bold" />
-
-                    <com.google.android.material.button.MaterialButtonToggleGroup
-                        android:id="@+id/toggleMode"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:selectionRequired="true"
-                        app:singleSelection="true">
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnModeTap"
-                            style="?attr/materialButtonOutlinedStyle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:minWidth="64dp"
-                            android:text="@string/mode_tap"
-                            android:textSize="13sp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnModeHold"
-                            style="?attr/materialButtonOutlinedStyle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:minWidth="64dp"
-                            android:text="@string/mode_hold"
-                            android:textSize="13sp" />
-                    </com.google.android.material.button.MaterialButtonToggleGroup>
-                </LinearLayout>
-
-                <View
-                    android:id="@+id/divDict1"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginTop="6dp"
-                    android:layout_marginBottom="6dp" />
-
-                <!-- Smart Cleanup -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="56dp"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="10dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvCleanupLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_smart_cleanup"
-                            android:textSize="15.5sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvCleanupSub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_smart_cleanup_sub"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
-
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchSmartCleanup"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:checked="true" />
-                </LinearLayout>
-
-                <View
-                    android:id="@+id/divDict2"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginTop="6dp"
-                    android:layout_marginBottom="10dp" />
-
-                <!-- Languages -->
                 <TextView
-                    android:id="@+id/tvLanguagesLabel"
+                    android:id="@+id/tvMicTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/row_mic_status"
+                    android:textSize="15.5sp" />
+
+                <TextView
+                    android:id="@+id/tvMicStatusBadge"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="6dp"
-                    android:text="@string/row_languages"
-                    android:textSize="15.5sp"
-                    android:textStyle="bold" />
+                    android:fontFamily="sans-serif-medium"
+                    android:text="@string/status_allowed"
+                    android:textSize="13.5sp"
+                    android:visibility="gone" />
 
-                <HorizontalScrollView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:scrollbars="none">
-
-                    <com.google.android.material.chip.ChipGroup
-                        android:id="@+id/languageChipGroup"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:selectionRequired="true"
-                        app:singleLine="true"
-                        app:singleSelection="true" />
-                </HorizontalScrollView>
-
-                <View
-                    android:id="@+id/divDict3"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginBottom="10dp" />
-
-                <!-- Pause Auto-Stop Slider -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tvPauseLabel"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/row_pause_auto_stop"
-                        android:textSize="15.5sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvPauseValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="1.5s"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <com.google.android.material.slider.Slider
-                    android:id="@+id/sliderPauseAutoStop"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:stepSize="0.1"
-                    android:value="1.5"
-                    android:valueFrom="0.5"
-                    android:valueTo="3.0" />
-
-                <View
-                    android:id="@+id/divDict4"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="10dp" />
-
-                <!-- Wave Style Picker + Live Preview -->
-                <TextView
-                    android:id="@+id/tvWaveLabel"
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMicAccess"
+                    style="@style/Widget.Material3.Button.TextButton"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="6dp"
-                    android:text="@string/row_wave_style"
-                    android:textSize="15.5sp"
-                    android:textStyle="bold" />
+                    android:layout_height="48dp"
+                    android:minWidth="64dp"
+                    android:text="@string/action_grant" />
+            </LinearLayout>
+        </LinearLayout>
 
-                <com.tanmaydatta.openwhispr.ui.VoiceWaveView
-                    android:id="@+id/wavePreview"
-                    android:layout_width="match_parent"
-                    android:layout_height="44dp"
-                    android:layout_marginBottom="8dp"
-                    android:contentDescription="@string/cd_wave_preview" />
+        <!-- 4. SOUNDS & HAPTICS -->
+        <TextView
+            android:id="@+id/hdrFeedback"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06"
+            android:text="@string/section_sounds_haptics"
+            android:textAllCaps="true"
+            android:textSize="11.5sp" />
 
-                <HorizontalScrollView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:scrollbars="none">
+        <LinearLayout
+            android:id="@+id/cardFeedback"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
 
-                    <com.google.android.material.chip.ChipGroup
-                        android:id="@+id/waveStyleChipGroup"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:selectionRequired="true"
-                        app:singleLine="true"
-                        app:singleSelection="true" />
-                </HorizontalScrollView>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="58dp"
+                android:orientation="horizontal">
 
-                <View
-                    android:id="@+id/divDict5"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginBottom="6dp" />
-
-                <!-- Preview Before Insert -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="56dp"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="10dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvPreviewSettingLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_preview_before_insert"
-                            android:textSize="15.5sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvPreviewSettingSub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_preview_before_insert_sub"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
-
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchPreviewBeforeInsert"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-                </LinearLayout>
-
-                <View
-                    android:id="@+id/divDict6"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginTop="6dp"
-                    android:layout_marginBottom="10dp" />
-
-                <!-- Personal Dictionary -->
                 <TextView
-                    android:id="@+id/tvDictionaryLabel"
+                    android:id="@+id/tvSoundsLabel"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/row_sound_on_keypress"
+                    android:textSize="15.5sp" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchSounds"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginBottom="6dp"
-                    android:text="@string/row_personal_dictionary"
-                    android:textSize="15.5sp"
-                    android:textStyle="bold" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <com.google.android.material.textfield.TextInputLayout
-                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="8dp"
-                        android:layout_weight="1"
-                        android:hint="@string/dict_hint"
-                        app:boxCornerRadiusBottomEnd="12dp"
-                        app:boxCornerRadiusBottomStart="12dp"
-                        app:boxCornerRadiusTopEnd="12dp"
-                        app:boxCornerRadiusTopStart="12dp">
-
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/etDictTerm"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:imeOptions="actionDone"
-                            android:inputType="text"
-                            android:maxLines="1"
-                            android:textSize="14sp" />
-                    </com.google.android.material.textfield.TextInputLayout>
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnAddDictTerm"
-                        style="@style/Widget.Material3.Button.TonalButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="44dp"
-                        android:minHeight="48dp"
-                        android:text="@string/action_add"
-                        app:cornerRadius="12dp" />
-                </LinearLayout>
-
-                <com.google.android.material.chip.ChipGroup
-                    android:id="@+id/dictionaryChipGroup"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp" />
+                    android:layout_height="48dp" />
             </LinearLayout>
 
-            <!-- SECTION 3: Typing & Look -->
-            <TextView
-                android:id="@+id/hdrTyping"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_marginBottom="6dp"
-                android:letterSpacing="0.05"
-                android:text="@string/section_typing"
-                android:textAllCaps="true"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+            <View android:id="@+id/divFb1" android:layout_width="match_parent" android:layout_height="0.5dp" />
 
             <LinearLayout
-                android:id="@+id/cardTyping"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="22dp"
                 android:orientation="vertical"
-                android:paddingStart="16dp"
-                android:paddingTop="8dp"
-                android:paddingEnd="16dp"
-                android:paddingBottom="8dp">
+                android:paddingTop="12dp"
+                android:paddingBottom="6dp">
 
-                <!-- Theme -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="52dp"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tvThemeLabel"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/row_theme"
-                        android:textSize="15.5sp"
-                        android:textStyle="bold" />
-
-                    <com.google.android.material.button.MaterialButtonToggleGroup
-                        android:id="@+id/toggleTheme"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:selectionRequired="true"
-                        app:singleSelection="true">
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnThemeCream"
-                            style="?attr/materialButtonOutlinedStyle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:text="@string/theme_cream"
-                            android:textSize="13sp" />
-
-                        <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnThemeDarkmatter"
-                            style="?attr/materialButtonOutlinedStyle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="40dp"
-                            android:text="@string/theme_darkmatter"
-                            android:textSize="13sp" />
-                    </com.google.android.material.button.MaterialButtonToggleGroup>
-                </LinearLayout>
-
-                <View
-                    android:id="@+id/divTyp1"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginTop="6dp"
-                    android:layout_marginBottom="6dp" />
-
-                <!-- Match Dark Mode -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="56dp"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="10dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvMatchDarkLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_match_dark_mode"
-                            android:textSize="15.5sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvMatchDarkSub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_match_dark_mode_sub"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
-
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchMatchDarkMode"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-                </LinearLayout>
-
-                <View
-                    android:id="@+id/divTyp2"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginTop="6dp"
-                    android:layout_marginBottom="10dp" />
-
-                <!-- Keyboard Size -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tvSizeLabel"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/row_keyboard_size"
-                        android:textSize="15.5sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvSizeValue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="100%"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <com.google.android.material.slider.Slider
-                    android:id="@+id/sliderKeyboardSize"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:stepSize="5.0"
-                    android:value="100.0"
-                    android:valueFrom="85.0"
-                    android:valueTo="120.0" />
-
-                <View
-                    android:id="@+id/divTyp3"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="6dp" />
-
-                <!-- Number Row -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="56dp"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="10dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvNumberRowLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_number_row"
-                            android:textSize="15.5sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvNumberRowSub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_number_row_sub"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
-
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchNumberRow"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-                </LinearLayout>
-
-                <View
-                    android:id="@+id/divTyp4"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="4dp" />
-
-                <!-- Auto-Capitalize -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="56dp"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="10dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvAutoCapLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_auto_cap"
-                            android:textSize="15.5sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvAutoCapSub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_auto_cap_sub"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
-
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchAutoCap"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:checked="true" />
-                </LinearLayout>
-
-                <View
-                    android:id="@+id/divTyp5"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="4dp" />
-
-                <!-- Double-Space Period -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="56dp"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="10dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvDoubleSpaceLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_double_space"
-                            android:textSize="15.5sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvDoubleSpaceSub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_double_space_sub"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
-
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchDoubleSpace"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:checked="true" />
-                </LinearLayout>
-
-                <View
-                    android:id="@+id/divTyp6"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="4dp" />
-
-                <!-- Backspace Swipe-Delete -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="56dp"
-                    android:orientation="horizontal">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginEnd="10dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvSwipeDeleteLabel"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_swipe_delete"
-                            android:textSize="15.5sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvSwipeDeleteSub"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/row_swipe_delete_sub"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
-
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchSwipeDelete"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:checked="true" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <!-- SECTION 4: Feedback -->
-            <TextView
-                android:id="@+id/hdrFeedback"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_marginBottom="6dp"
-                android:letterSpacing="0.05"
-                android:text="@string/section_feedback"
-                android:textAllCaps="true"
-                android:textSize="12sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:id="@+id/cardFeedback"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginBottom="22dp"
-                android:orientation="vertical"
-                android:paddingStart="16dp"
-                android:paddingTop="6dp"
-                android:paddingEnd="16dp"
-                android:paddingBottom="10dp">
-
-                <!-- Haptics -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="52dp"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tvHapticsLabel"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/row_haptics"
-                        android:textSize="15.5sp"
-                        android:textStyle="bold" />
-
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchHaptics"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-                </LinearLayout>
-
-                <View
-                    android:id="@+id/divFb1"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="4dp" />
-
-                <!-- Sounds -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:minHeight="52dp"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tvSoundsLabel"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/row_sounds"
-                        android:textSize="15.5sp"
-                        android:textStyle="bold" />
-
-                    <com.google.android.material.materialswitch.MaterialSwitch
-                        android:id="@+id/switchSounds"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" />
-                </LinearLayout>
-
-                <View
-                    android:id="@+id/divFb2"
-                    android:layout_width="match_parent"
-                    android:layout_height="0.5dp"
-                    android:layout_marginTop="4dp"
-                    android:layout_marginBottom="8dp" />
-
-                <!-- Sound Softness -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
                     android:orientation="horizontal">
 
                     <TextView
@@ -1121,95 +889,250 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:fontFamily="sans-serif"
                         android:text="@string/row_sound_softness"
-                        android:textSize="15.5sp"
-                        android:textStyle="bold" />
+                        android:textSize="15.5sp" />
 
                     <TextView
                         android:id="@+id/tvSoftnessValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="65%"
-                        android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textSize="13.5sp" />
                 </LinearLayout>
 
                 <com.google.android.material.slider.Slider
                     android:id="@+id/sliderSoundSoftness"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:stepSize="5.0"
-                    android:value="65.0"
-                    android:valueFrom="0.0"
-                    android:valueTo="100.0" />
+                    android:stepSize="5"
+                    android:value="65"
+                    android:valueFrom="0"
+                    android:valueTo="100" />
             </LinearLayout>
 
-            <!-- SECTION 5: Live Test Sandbox -->
-            <TextView
-                android:id="@+id/hdrSandbox"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_marginBottom="6dp"
-                android:letterSpacing="0.05"
-                android:text="@string/section_sandbox"
-                android:textAllCaps="true"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+            <View android:id="@+id/divFb2" android:layout_width="match_parent" android:layout_height="0.5dp" />
 
             <LinearLayout
-                android:id="@+id/cardSandbox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:gravity="center_vertical"
+                android:minHeight="58dp"
+                android:orientation="horizontal">
 
-                <com.google.android.material.textfield.TextInputLayout
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
-                    android:layout_width="match_parent"
+                <TextView
+                    android:id="@+id/tvHapticsLabel"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:hint="@string/sandbox_hint"
-                    app:boxCornerRadiusBottomEnd="14dp"
-                    app:boxCornerRadiusBottomStart="14dp"
-                    app:boxCornerRadiusTopEnd="14dp"
-                    app:boxCornerRadiusTopStart="14dp">
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/row_haptics_on_keypress"
+                    android:textSize="15.5sp" />
 
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etSandbox"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="top|start"
-                        android:inputType="textMultiLine|textCapSentences"
-                        android:minLines="4"
-                        android:textSize="15sp" />
-                </com.google.android.material.textfield.TextInputLayout>
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/switchHaptics"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- 5. KEYBOARD SETUP & ONBOARDING -->
+        <TextView
+            android:id="@+id/hdrSetup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06"
+            android:text="@string/section_setup_onboarding"
+            android:textAllCaps="true"
+            android:textSize="11.5sp" />
+
+        <LinearLayout
+            android:id="@+id/cardSetup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="58dp"
+                android:orientation="horizontal">
 
                 <LinearLayout
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:gravity="end"
-                    android:orientation="horizontal">
+                    android:layout_weight="1"
+                    android:orientation="vertical">
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnClearSandbox"
-                        style="@style/Widget.Material3.Button.TextButton"
+                    <TextView
+                        android:id="@+id/tvEnableTitle"
                         android:layout_width="wrap_content"
-                        android:layout_height="48dp"
-                        android:text="@string/action_clear" />
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/row_enable_keyboard"
+                        android:textSize="15.5sp" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnSwitchKeyboardSandbox"
-                        style="@style/Widget.Material3.Button"
+                    <TextView
+                        android:id="@+id/tvEnableSub"
                         android:layout_width="wrap_content"
-                        android:layout_height="48dp"
-                        android:layout_marginStart="8dp"
-                        android:text="@string/action_switch_keyboard"
-                        app:cornerRadius="12dp"
-                        app:icon="@drawable/ic_keyboard_switch" />
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/row_enable_keyboard_needed"
+                        android:textSize="12.5sp" />
                 </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEnableKeyboard"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:minWidth="64dp"
+                    android:text="@string/action_enable" />
             </LinearLayout>
 
+            <View android:id="@+id/divSetup1" android:layout_width="match_parent" android:layout_height="0.5dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="58dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvSelectTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif"
+                    android:text="@string/row_select_keyboard"
+                    android:textSize="15.5sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSelectKeyboard"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:minWidth="64dp"
+                    android:text="@string/action_select" />
+            </LinearLayout>
+
+            <View android:id="@+id/divSetup2" android:layout_width="match_parent" android:layout_height="0.5dp" />
+
+            <LinearLayout
+                android:id="@+id/rowReplayOnboarding"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:minHeight="58dp"
+                android:orientation="horizontal"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvReplayTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/row_replay_onboarding"
+                        android:textSize="15.5sp" />
+
+                    <TextView
+                        android:id="@+id/tvReplaySub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="sans-serif"
+                        android:text="@string/row_replay_onboarding_sub"
+                        android:textSize="12.5sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/ivReplayChevron"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_chevron_right" />
+            </LinearLayout>
         </LinearLayout>
+
+        <!-- 6. LIVE TEST SANDBOX -->
+        <TextView
+            android:id="@+id/hdrSandbox"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.06"
+            android:text="@string/section_sandbox"
+            android:textAllCaps="true"
+            android:textSize="11.5sp" />
+
+        <LinearLayout
+            android:id="@+id/cardSandbox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="18dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="8dp">
+
+            <EditText
+                android:id="@+id/etSandbox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                android:fontFamily="sans-serif"
+                android:gravity="top|start"
+                android:hint="@string/sandbox_placeholder"
+                android:importantForAutofill="no"
+                android:inputType="textMultiLine|textCapSentences"
+                android:lineSpacingExtra="4dp"
+                android:minLines="3"
+                android:textSize="15.5sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnSwitchKeyboardSandbox"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="@string/action_switch" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnClearSandbox"
+                    style="@style/Widget.Material3.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="@string/action_clear" />
+            </LinearLayout>
+        </LinearLayout>
+
     </LinearLayout>
-</androidx.core.widget.NestedScrollView>
+</ScrollView>

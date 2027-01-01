@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/onboardingRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- Top Progress Header -->
+    <LinearLayout
+        android:id="@+id/onboardingHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+            android:id="@+id/tvStepLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.02"
+            android:textSize="12.5sp" />
+
+        <TextView
+            android:id="@+id/btnSkipOnboarding"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:minWidth="56dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="@string/ob_skip"
+            android:textSize="13.5sp" />
+    </LinearLayout>
+
+    <!-- 6-Segment Thin Progress Track -->
+    <LinearLayout
+        android:id="@+id/progressSegments"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="8dp">
+
+        <View android:id="@+id/seg0" android:layout_width="0dp" android:layout_height="2.5dp" android:layout_weight="1" />
+        <View android:id="@+id/seg1" android:layout_width="0dp" android:layout_height="2.5dp" android:layout_marginStart="6dp" android:layout_weight="1" />
+        <View android:id="@+id/seg2" android:layout_width="0dp" android:layout_height="2.5dp" android:layout_marginStart="6dp" android:layout_weight="1" />
+        <View android:id="@+id/seg3" android:layout_width="0dp" android:layout_height="2.5dp" android:layout_marginStart="6dp" android:layout_weight="1" />
+        <View android:id="@+id/seg4" android:layout_width="0dp" android:layout_height="2.5dp" android:layout_marginStart="6dp" android:layout_weight="1" />
+        <View android:id="@+id/seg5" android:layout_width="0dp" android:layout_height="2.5dp" android:layout_marginStart="6dp" android:layout_weight="1" />
+    </LinearLayout>
+
+    <!-- Step Content Flipper -->
+    <ScrollView
+        android:id="@+id/onboardingScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <ViewFlipper
+            android:id="@+id/stepFlipper"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="24dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="24dp">
+
+            <!-- STEP 1: Language -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvObLangTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="-0.02"
+                    android:text="@string/ob_lang_title"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:id="@+id/tvObLangSub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="sans-serif"
+                    android:lineSpacingExtra="3dp"
+                    android:text="@string/ob_lang_sub"
+                    android:textSize="15sp" />
+
+                <LinearLayout
+                    android:id="@+id/obLanguageCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- STEP 2: Privacy Notice -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="16dp">
+
+                <ImageView
+                    android:id="@+id/ivObPrivacyIcon"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/cd_status_icon"
+                    android:src="@drawable/ic_shield_offline" />
+
+                <TextView
+                    android:id="@+id/tvObPrivacyTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:letterSpacing="-0.02"
+                    android:text="@string/ob_privacy_title"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:id="@+id/tvObPrivacyBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center"
+                    android:lineSpacingExtra="4dp"
+                    android:text="@string/ob_privacy_body"
+                    android:textSize="16sp" />
+
+                <LinearLayout
+                    android:id="@+id/obPrivacyCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:id="@+id/tvObPrivacyP1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:lineSpacingExtra="3dp"
+                        android:text="@string/ob_privacy_point_1"
+                        android:textSize="14.5sp" />
+
+                    <View
+                        android:id="@+id/divObPriv1"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="14dp" />
+
+                    <TextView
+                        android:id="@+id/tvObPrivacyP2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:lineSpacingExtra="3dp"
+                        android:text="@string/ob_privacy_point_2"
+                        android:textSize="14.5sp" />
+
+                    <View
+                        android:id="@+id/divObPriv2"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="14dp" />
+
+                    <TextView
+                        android:id="@+id/tvObPrivacyP3"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif"
+                        android:lineSpacingExtra="3dp"
+                        android:text="@string/ob_privacy_point_3"
+                        android:textSize="14.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- STEP 3: Choose a Look (Cream vs Darkmatter OLED) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvObLookTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="-0.02"
+                    android:text="@string/ob_look_title"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:id="@+id/tvObLookSub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="sans-serif"
+                    android:lineSpacingExtra="3dp"
+                    android:text="@string/ob_look_sub"
+                    android:textSize="15sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:orientation="horizontal">
+
+                    <!-- Cream Card -->
+                    <LinearLayout
+                        android:id="@+id/cardLookCream"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <com.tanmaydatta.openwhispr.ui.MiniKeyboardPreviewView
+                            android:id="@+id/previewCream"
+                            android:layout_width="match_parent"
+                            android:layout_height="126dp" />
+
+                        <TextView
+                            android:id="@+id/tvLookCreamTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/theme_cream"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/tvLookCreamSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="sans-serif"
+                            android:text="@string/ob_look_cream_sub"
+                            android:textSize="12.5sp" />
+                    </LinearLayout>
+
+                    <!-- Darkmatter Card -->
+                    <LinearLayout
+                        android:id="@+id/cardLookDark"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <com.tanmaydatta.openwhispr.ui.MiniKeyboardPreviewView
+                            android:id="@+id/previewDark"
+                            android:layout_width="match_parent"
+                            android:layout_height="126dp" />
+
+                        <TextView
+                            android:id="@+id/tvLookDarkTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="@string/theme_darkmatter"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:id="@+id/tvLookDarkSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:fontFamily="sans-serif"
+                            android:text="@string/ob_look_dark_sub"
+                            android:textSize="12.5sp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- STEP 4: Turn on Keyboard -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvObEnableTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="-0.02"
+                    android:text="@string/ob_enable_title"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:id="@+id/tvObEnableSub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="sans-serif"
+                    android:lineSpacingExtra="3dp"
+                    android:text="@string/ob_enable_sub"
+                    android:textSize="15sp" />
+
+                <LinearLayout
+                    android:id="@+id/obEnableCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    android:orientation="vertical"
+                    android:paddingStart="18dp"
+                    android:paddingEnd="14dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="68dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/ivObEnableIcon"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="@string/cd_status_icon"
+                            android:src="@drawable/ic_keyboard_switch" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_marginEnd="10dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvObEnableRowTitle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="@string/row_enable_keyboard"
+                                android:textSize="15.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvObEnableRowSub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:text="@string/row_enable_keyboard_needed"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnObEnableIme"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:minWidth="64dp"
+                            android:text="@string/action_enable" />
+                    </LinearLayout>
+
+                    <View
+                        android:id="@+id/divObEnable"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:minHeight="68dp"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/ivObSelectIcon"
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:contentDescription="@string/cd_status_icon"
+                            android:src="@drawable/ic_keyboard_switch" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="14dp"
+                            android:layout_marginEnd="10dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvObSelectRowTitle"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="@string/row_select_keyboard"
+                                android:textSize="15.5sp" />
+
+                            <TextView
+                                android:id="@+id/tvObSelectRowSub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif"
+                                android:text="@string/row_select_keyboard_desc"
+                                android:textSize="13sp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnObSelectIme"
+                            style="@style/Widget.Material3.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="48dp"
+                            android:minWidth="64dp"
+                            android:text="@string/action_select" />
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- STEP 5: Allow Microphone -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingTop="16dp">
+
+                <ImageView
+                    android:id="@+id/ivObMicIcon"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/cd_voice_button"
+                    android:src="@drawable/ic_whispr_voice" />
+
+                <TextView
+                    android:id="@+id/tvObMicTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:letterSpacing="-0.02"
+                    android:text="@string/ob_mic_title"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:id="@+id/tvObMicSub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center"
+                    android:lineSpacingExtra="4dp"
+                    android:text="@string/ob_mic_sub"
+                    android:textSize="15.5sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnObGrantMic"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginTop="28dp"
+                    android:minWidth="148dp"
+                    android:paddingStart="24dp"
+                    android:paddingEnd="24dp"
+                    android:text="@string/action_grant" />
+
+                <TextView
+                    android:id="@+id/tvObMicStatusNote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:fontFamily="sans-serif"
+                    android:gravity="center"
+                    android:text="@string/ob_mic_allowed_note"
+                    android:textSize="13.5sp"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- STEP 6: Choose Your Wave -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvObWaveTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="-0.02"
+                    android:text="@string/ob_wave_title"
+                    android:textSize="28sp" />
+
+                <TextView
+                    android:id="@+id/tvObWaveSub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:fontFamily="sans-serif"
+                    android:lineSpacingExtra="3dp"
+                    android:text="@string/ob_wave_sub"
+                    android:textSize="15sp" />
+
+                <!-- Interactive Live Preview Card -->
+                <LinearLayout
+                    android:id="@+id/obWavePreviewCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="108dp"
+                    android:layout_marginTop="24dp"
+                    android:gravity="center"
+                    android:padding="16dp">
+
+                    <com.tanmaydatta.openwhispr.ui.VoiceWaveView
+                        android:id="@+id/obWavePreview"
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:contentDescription="@string/cd_wave_preview" />
+                </LinearLayout>
+
+                <!-- 2x2 Clean Wave Style Grid -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnWaveSquiggles"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="Squiggles"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/btnWaveCursive"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="Cursive"
+                        android:textSize="15sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/btnWaveScript"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_marginEnd="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="Script"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/btnWaveRibbon"
+                        android:layout_width="0dp"
+                        android:layout_height="56dp"
+                        android:layout_marginStart="6dp"
+                        android:layout_weight="1"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:fontFamily="sans-serif-medium"
+                        android:gravity="center"
+                        android:text="Ribbon"
+                        android:textSize="15sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </ViewFlipper>
+    </ScrollView>
+
+    <!-- Bottom Navigation Bar -->
+    <LinearLayout
+        android:id="@+id/onboardingFooter"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="20dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnObBack"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:layout_marginEnd="10dp"
+            android:minWidth="64dp"
+            android:text="@string/ob_back"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnObNext"
+            style="@style/Widget.Material3.Button"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/ob_continue"
+            android:textSize="15sp"
+            app:cornerRadius="26dp" />
+    </LinearLayout>
+
+</LinearLayout>

@@ -121,6 +121,9 @@ class KeyboardView @JvmOverloads constructor(
     }
 
     private val keyPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val keyStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+    }
     private val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val labelPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         textAlign = Paint.Align.CENTER
@@ -185,9 +188,9 @@ class KeyboardView @JvmOverloads constructor(
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val w = MeasureSpec.getSize(widthMeasureSpec)
         val baseRowDp = 46f * sizeScale
-        val rowGapDp = 7f * sizeScale
+        val rowGapDp = 8f * sizeScale
         val rowCount = if (showNumberRow) 5 else 4
-        val padTopDp = 8f
+        val padTopDp = 6f
         val padBottomDp = 10f
         val desiredHeight = dp(padTopDp + padBottomDp + rowCount * baseRowDp + (rowCount - 1) * rowGapDp).toInt()
         setMeasuredDimension(w, desiredHeight)
@@ -202,11 +205,11 @@ class KeyboardView @JvmOverloads constructor(
         keys.clear()
         if (w <= 0 || h <= 0) return
 
-        val sidePad = dp(4f)
-        val topPad = dp(8f)
+        val sidePad = dp(5f)
+        val topPad = dp(6f)
         val bottomPad = dp(10f)
         val keyGapX = dp(5f)
-        val keyGapY = dp(7f * sizeScale)
+        val keyGapY = dp(8f * sizeScale)
         val rows = buildRowSpecs()
         val usableW = w - sidePad * 2f
         val usableH = h - topPad - bottomPad
@@ -368,8 +371,9 @@ class KeyboardView @JvmOverloads constructor(
         super.onDraw(canvas)
         canvas.drawColor(palette.keyboardBackground)
 
-        val radius = dp(7.5f)
-        val shadowOffset = dp(1.2f)
+        val radius = dp(8f)
+        val shadowOffset = dp(1f)
+        keyStrokePaint.strokeWidth = dp(1f)
 
         for (key in keys) {
             val isPressed = (key == activeKey)
@@ -377,52 +381,70 @@ class KeyboardView @JvmOverloads constructor(
             val isShiftActive = (key.code == KeyCode.SHIFT && shiftState != ShiftState.OFF)
 
             val bgColor = when {
-                isEnter -> if (isPressed) palette.keyPressed else palette.accent
-                isShiftActive -> palette.accentSoft
+                isShiftActive -> palette.keyBackground
                 key.isSpecial -> if (isPressed) palette.specialKeyPressed else palette.specialKeyBackground
                 else -> if (isPressed) palette.keyPressed else palette.keyBackground
             }
 
-            tempRect.set(key.rect.left, key.rect.top + shadowOffset, key.rect.right, key.rect.bottom + shadowOffset)
-            shadowPaint.color = palette.keyShadow
-            canvas.drawRoundRect(tempRect, radius, radius, shadowPaint)
+            // Subtle tactile press bounce inset
+            val inset = if (isPressed) dp(1.2f) else 0f
+            val left = key.rect.left + inset
+            val top = key.rect.top + inset
+            val right = key.rect.right - inset
+            val bottom = key.rect.bottom - inset
 
+            if (!isPressed) {
+                tempRect.set(left, top + shadowOffset, right, bottom + shadowOffset)
+                shadowPaint.color = palette.keyShadow
+                canvas.drawRoundRect(tempRect, radius, radius, shadowPaint)
+            }
+
+            tempRect.set(left, top, right, bottom)
             keyPaint.color = bgColor
-            canvas.drawRoundRect(key.rect, radius, radius, keyPaint)
+            canvas.drawRoundRect(tempRect, radius, radius, keyPaint)
+
+            if (isShiftActive) {
+                keyStrokePaint.color = palette.accent
+                canvas.drawRoundRect(tempRect, radius, radius, keyStrokePaint)
+            }
 
             // Subtle corner digit hint on top QWERTY row
             if (key.hint != null) {
                 hintPaint.color = palette.secondaryLabel
-                hintPaint.alpha = 185
+                hintPaint.alpha = 155
                 hintPaint.textSize = sp(9.5f)
-                canvas.drawText(key.hint, key.rect.right - dp(4f), key.rect.top + dp(11f), hintPaint)
+                canvas.drawText(key.hint, right - dp(4.5f), top + dp(11f), hintPaint)
                 hintPaint.alpha = 255
             }
 
             labelPaint.color = when {
-                isEnter -> palette.onAccent
-                isShiftActive -> palette.accent
                 key.code == KeyCode.SPACE -> palette.secondaryLabel
+                isEnter -> palette.keyLabel
+                isShiftActive -> palette.keyLabel
                 else -> palette.keyLabel
             }
 
             val textSp = when {
-                key.code == KeyCode.SPACE -> 13f
+                key.code == KeyCode.SPACE -> 12.5f
                 key.label.length >= 3 -> 12.5f
-                key.code == KeyCode.SHIFT || key.code == KeyCode.BACKSPACE -> 19f
-                key.code == KeyCode.EMOJI -> 17f
-                key.code == KeyCode.SWITCH_IME -> 15f
+                key.code == KeyCode.SHIFT || key.code == KeyCode.BACKSPACE -> 18.5f
+                key.code == KeyCode.EMOJI -> 16.5f
+                key.code == KeyCode.SWITCH_IME -> 14.5f
                 else -> 21f
             } * (0.94f + (sizeScale - 0.85f) * 0.25f)
             labelPaint.textSize = sp(textSp)
-            labelPaint.typeface = if (isEnter || (key.code == KeyCode.SHIFT && shiftState == ShiftState.CAPS_LOCK)) {
+            labelPaint.typeface = if (
+                isEnter ||
+                key.label.length >= 3 ||
+                (key.code == KeyCode.SHIFT && shiftState == ShiftState.CAPS_LOCK)
+            ) {
                 Typeface.create("sans-serif-medium", Typeface.NORMAL)
             } else {
                 Typeface.create("sans-serif", Typeface.NORMAL)
             }
 
-            val baseline = key.rect.centerY() - (labelPaint.descent() + labelPaint.ascent()) * 0.5f
-            canvas.drawText(key.label, key.rect.centerX(), baseline, labelPaint)
+            val baseline = tempRect.centerY() - (labelPaint.descent() + labelPaint.ascent()) * 0.5f
+            canvas.drawText(key.label, tempRect.centerX(), baseline, labelPaint)
         }
 
         // Tactile popup bubble OR long-press alternates strip

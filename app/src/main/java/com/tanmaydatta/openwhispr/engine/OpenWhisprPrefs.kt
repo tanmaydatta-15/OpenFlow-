@@ -72,6 +72,10 @@ class OpenWhisprPrefs(context: Context) {
         get() = prefs.getInt(KEY_SOUND_SOFTNESS, 65).coerceIn(0, 100)
         set(value) { prefs.edit().putInt(KEY_SOUND_SOFTNESS, value.coerceIn(0, 100)).apply() }
 
+    var onboardingCompleted: Boolean
+        get() = prefs.getBoolean(KEY_ONBOARDING_COMPLETED, false)
+        set(value) { prefs.edit().putBoolean(KEY_ONBOARDING_COMPLETED, value).apply() }
+
     var personalDictionary: List<String>
         get() {
             val raw = prefs.getString(KEY_PERSONAL_DICT, "").orEmpty()
@@ -115,6 +119,7 @@ class OpenWhisprPrefs(context: Context) {
         private const val KEY_HAPTICS = "haptics_enabled"
         private const val KEY_SOUNDS = "sounds_enabled"
         private const val KEY_SOUND_SOFTNESS = "sound_softness_percent"
+        private const val KEY_ONBOARDING_COMPLETED = "onboarding_completed"
         private const val KEY_PERSONAL_DICT = "personal_dictionary"
         private const val DICT_DELIMITER = "\u001F"
         const val DEFAULT_PAUSE_AUTO_STOP_SEC = 1.5f

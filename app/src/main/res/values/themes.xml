@@ -8,6 +8,8 @@
         <item name="colorSurface">@color/ow_cream_card</item>
         <item name="colorOnSurface">@color/ow_cream_text</item>
         <item name="colorOnSurfaceVariant">@color/ow_cream_text_secondary</item>
+        <item name="colorSurfaceVariant">@color/ow_cream_special</item>
+        <item name="colorOutline">@color/ow_cream_hairline</item>
         <item name="android:windowBackground">@color/ow_cream_bg</item>
         <item name="android:colorBackground">@color/ow_cream_bg</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
@@ -17,11 +19,13 @@
 
     <style name="Theme.OpenWhispr.Dark" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/ow_dark_accent</item>
-        <item name="colorOnPrimary">#FF141416</item>
+        <item name="colorOnPrimary">#FF000000</item>
         <item name="colorSecondary">@color/ow_dark_accent</item>
         <item name="colorSurface">@color/ow_dark_card</item>
         <item name="colorOnSurface">@color/ow_dark_text</item>
         <item name="colorOnSurfaceVariant">@color/ow_dark_text_secondary</item>
+        <item name="colorSurfaceVariant">@color/ow_dark_key</item>
+        <item name="colorOutline">@color/ow_dark_hairline</item>
         <item name="android:windowBackground">@color/ow_dark_bg</item>
         <item name="android:colorBackground">@color/ow_dark_bg</item>
         <item name="android:statusBarColor">@android:color/transparent</item>

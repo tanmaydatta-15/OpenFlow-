@@ -1,50 +1,67 @@
+<div align="center">
+
+<img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="96" height="96" alt="OpenFlow Logo" />
+
 # OpenFlow
 
-Standalone, 100% offline-first Android keyboard (`InputMethodService`) and voice-typing IME built with pure Android Views/XML (`arm64-v8a`, `minSdk 26`, `targetSdk 35`, R8 minified & resource-shrunk).
+**Privacy-first, offline-only Android keyboard with live wave dictation powered by TinyASR.**
 
-Repository: <https://github.com/tanmaydatta-15/OpenFlow->
+![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B-2056DF?style=flat-square)
+![ABI](https://img.shields.io/badge/ABI-arm64--v8a-1C1B18?style=flat-square)
+![Internet Permission](https://img.shields.io/badge/Internet%20Permission-None-2E7D4F?style=flat-square)
+![Built With](https://img.shields.io/badge/Built%20With-Kotlin%20%2B%20Views%2FXML-1C1B18?style=flat-square)
+
+</div>
+
+Repository: [https://github.com/tanmaydatta-15/OpenFlow-](https://github.com/tanmaydatta-15/OpenFlow-)
+
+---
 
 ## Privacy Guarantee
 
-- **Zero `INTERNET` permission** — enforced in `AndroidManifest.xml` with `tools:node="remove"` so keystrokes, clipboard entries, and 16 kHz microphone audio never leave the device.
-- **On-device storage only** — preferences (`openflow_prefs`), local clipboard history (`openflow_clipboard`), personal dictionary, and imported TinyASR packs stay in app-private storage.
+- **Zero `INTERNET` permission** — explicitly stripped in `AndroidManifest.xml` using `tools:node="remove"` so Android enforces that OpenFlow can never open a network connection.
+- **Strictly on-device storage** — preferences (`openflow_prefs`), local clipboard history (`openflow_clipboard`), personal dictionary entries, 16 kHz microphone audio, and imported TinyASR language packs remain exclusively inside app-private storage.
 
-## Features
+## Key Features
 
-- **Cream & Darkmatter OLED Themes**: Warm paper-light and pure `#000000` true-black themes with optional **Match Dark Mode**.
-- **Full Typing Keyboard**:
-  - QWERTY layout with optional number row, shift/caps lock, `?123` symbols, dynamic Enter/Send key, and adjustable keyboard size (`85%`–`120%`).
-  - Auto-capitalize, double-space period, long-press top row for numbers/punctuation, long-press keys for accented letters, swipe-left on backspace to delete whole words, and spacebar cursor-sliding.
-  - Built-in emoji picker page and local clipboard history drawer.
-  - Independent haptics and soft key sound controls.
-- **Offline Voice Dictation (`TinyASR`)**:
-  - Tap-to-speak (adjustable `0.5s`–`3.0s` pause auto-stop) and Hold-to-speak modes.
-  - 4 live RMS-driven animated wave styles: `Squiggles`, `Cursive`, `Script`, and `Ribbon`.
-  - In-app file picker to import local `.tzf` language packs and `.onnx` Silero VAD models without internet access.
-  - Offline **Smart Cleanup** (`TextPolisher`) with filler removal, spoken punctuation, personal dictionary casing/terms, optional preview strip, and one-tap **Undo / Raw / Fix** toggle.
+- **Minimal Typewriter Themes:** `Cream` (warm off-white paper `#F5F2EB`) and `Darkmatter` (pure `#000000` OLED) with automatic **Match Dark Mode** support.
+- **Minimal Typing Keyboard:** Full 4-row QWERTY layout (`8dp` rounded keycaps, `5dp`/`8dp` gutters), optional number row, `?123` / `=\<` symbol pages, spacebar cursor-sliding, swipe-left backspace whole-word delete, long-press alternates and accents, built-in emoji picker, adjustable keyboard size (`85%`–`120%`), sounds with softness slider, and haptics.
+- **Offline Voice Dictation (`TinyASR`):** Tap-to-speak and hold-to-speak modes, adjustable silence auto-stop (`0.5s`–`3.0s`), flush `48dp` top bar that morphs smoothly into 4 live RMS-driven Canvas wave styles (`Squiggles`, `Cursive`, `Script`, `Ribbon`), offline **Smart Cleanup** (`TextPolisher`), spoken punctuation commands, personal dictionary casing, optional preview strip, Raw/Fix undo toggle, and in-app SAF model pack importer (`.tzf` / `.onnx` / `.bin`).
+- **Local Clipboard Drawer:** Pin important clips, paste in one tap, delete individual items, or clear unpinned history strictly offline.
+- **Guided Onboarding & Grouped Settings:** Calm 6-step onboarding flow (language, privacy notice, live Cream vs Darkmatter preview, keyboard activation, microphone prompt, wave picker), replayable anytime from airy grouped Settings with a borderless typewriter test sandbox.
 
-## App Identity
+## Architecture: Hybrid Kotlin + Rust (TinyASR)
 
-- **App Name**: `OpenFlow`
-- **Application ID**: `com.tanmaydatta.openflow`
-- **Internal Namespace**: `com.tanmaydatta.openwhispr` (kept stable to preserve existing Kotlin & native TinyASR JNI bindings)
-- **Target ABI**: `arm64-v8a`
+OpenFlow pairs a lightweight pure Android Views/XML UI (`com.tanmaydatta.openflow`) with a native C++/JNI bridge (`app/src/main/cpp/`) designed to load the **TinyASR** Rust speech-to-text engine (`libtinyasr.so`) dynamically at runtime via `dlopen`:
 
-## Building Locally
+- **Kotlin / Android Views Layer:** Handles keyboard rendering, touch ergonomics, audio capture (`AudioRecord`, 16 kHz mono PCM), `TextPolisher`, local clipboard, onboarding, and grouped Settings with zero Compose runtime overhead.
+- **Native Rust / C-API Layer (`TinyASR`):** Optional `arm64-v8a` native library compiled from [`dkaraush/tinyasr`](https://github.com/dkaraush/tinyasr) with `--features c-api`. CI gracefully builds and packages OpenFlow even if the optional native Rust rebuild falls back, printing exact compiler output without blocking APK releases.
 
+## Installation & Setup
+
+1. Download **`OpenFlow-arm64-v8a.apk`** from [Releases](https://github.com/tanmaydatta-15/OpenFlow-/releases) and install it on an `arm64-v8a` device running Android 8.0 (`minSdk 26`) or newer.
+2. Open **OpenFlow** and step through the 6-step onboarding (or use **Keyboard Setup** in Settings):
+   - Enable **OpenFlow** in Android System Keyboard Settings.
+   - Select **OpenFlow** as your active input method.
+   - Grant **Microphone** permission for offline 16 kHz voice capture.
+3. *(Optional for voice dictation)* Download a compatible TinyASR language pack from [Hugging Face (`TelegramMessenger/TinyASR`)](https://huggingface.co/TelegramMessenger/TinyASR) and import the local `.tzf`, `.onnx`, or `.bin` file in **Settings → Dictation (TinyASR) → Import TinyASR Model Pack**.
+
+## Building From Source
+
+### Prerequisites
+- **JDK 17**
+- **Android SDK** (`compileSdk 36`, `build-tools 36.0.0`, `NDK 28.2.13676358`, `CMake 3.22.1`)
+- *(Optional)* **Rust toolchain** (`aarch64-linux-android`) + `cargo-ndk` to compile the native TinyASR library from [`https://github.com/dkaraush/tinyasr`](https://github.com/dkaraush/tinyasr)
+
+### Local Build
 ```bash
-./gradlew :app:assembleDebug :app:testDebugUnitTest --no-daemon
+git clone https://github.com/tanmaydatta-15/OpenFlow-.git
+cd OpenFlow-
+./gradlew :app:assembleDebug --no-daemon
 ```
 
-Release APKs (`OpenFlow-arm64-v8a.apk`) are built automatically via GitHub Actions (`.github/workflows/release-apk.yml`), which compiles `TelegramMessenger/TinyASR` (`c-api`) for `arm64-v8a`, enables R8 minification & resource shrinking, and publishes the signed release artifact.
-
-## Updating Your Local Git Remote
-
-If you are working from an existing local checkout, point `origin` to the OpenFlow repository:
-
-```bash
-git remote set-url origin https://github.com/tanmaydatta-15/OpenFlow-.git
-```
+### Automated Release CI
+Pushing to `main` (or triggering manually) runs `.github/workflows/release-apk.yml`, which sets up JDK 17, Android SDK/NDK/CMake, optionally compiles `dkaraush/tinyasr` for `arm64-v8a` (`continue-on-error: true` with clean fallback), verifies the toolchain and signing keystore, builds the R8-minified and resource-shrunk `OpenFlow-arm64-v8a.apk`, uploads the workflow artifact, and publishes the GitHub Release asset automatically.
 
 ## License
 

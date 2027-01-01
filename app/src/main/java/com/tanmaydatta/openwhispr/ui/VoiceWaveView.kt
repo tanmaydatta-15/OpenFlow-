@@ -34,9 +34,9 @@ class VoiceWaveView @JvmOverloads constructor(
 
     private var waveStyle: WaveStyle = WaveStyle.SQUIGGLES
     private var mode: Mode = Mode.IDLE
-    private var accentColor: Int = Color.parseColor("#FB923C")
-    private var secondaryColor: Int = Color.parseColor("#98989F")
-    private var recordingColor: Int = Color.parseColor("#FB7185")
+    private var accentColor: Int = Color.parseColor("#1C1B18")
+    private var secondaryColor: Int = Color.parseColor("#6F6B63")
+    private var recordingColor: Int = Color.parseColor("#D14343")
 
     private var targetAmplitude: Float = 0f
     private var smoothAmplitude: Float = 0f
@@ -126,7 +126,7 @@ class VoiceWaveView @JvmOverloads constructor(
         val midY = h * 0.5f
         val maxAmp = (h * 0.42f).coerceAtLeast(dp(4f))
         val activeColor = when (mode) {
-            Mode.LISTENING -> recordingColor
+            Mode.LISTENING -> accentColor
             Mode.TRANSCRIBING, Mode.PREVIEW -> accentColor
             Mode.IDLE -> secondaryColor
         }

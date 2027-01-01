@@ -279,13 +279,8 @@ class OpenWhisprIMEService :
             }
         }
         serviceScope.launch {
-            recorder.elapsedMs.collectLatest { ms ->
-                if (recorder.isRecording) {
-                    binding?.tvDictationStatus?.text = getString(
-                        R.string.ime_status_listening,
-                        formatDuration(ms),
-                    )
-                }
+            recorder.elapsedMs.collectLatest { _ ->
+                // Waveform fills the entire 48dp bar cleanly with no cluttered timer labels
             }
         }
     }
@@ -296,41 +291,33 @@ class OpenWhisprIMEService :
         activePalette = palette
 
         viewBinding.imeContainer.setBackgroundColor(palette.keyboardBackground)
-
-        viewBinding.dictationBar.background = GradientDrawable().apply {
-            shape = GradientDrawable.RECTANGLE
-            cornerRadius = dp(24f)
-            setColor(palette.barBackground)
-            setStroke(dp(0.7f).toInt().coerceAtLeast(1), palette.barBorder)
-        }
+        viewBinding.dictationBar.setBackgroundColor(palette.barBackground)
 
         viewBinding.previewStrip.background = GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
-            cornerRadius = dp(16f)
-            setColor(palette.barBackground)
-            setStroke(dp(0.7f).toInt().coerceAtLeast(1), palette.barBorder)
+            cornerRadius = dp(12f)
+            setColor(palette.cardBackground)
+            setStroke(dp(0.6f).toInt().coerceAtLeast(1), palette.hairline)
         }
         viewBinding.tvPreviewText.setTextColor(palette.keyLabel)
-        viewBinding.btnPreviewRawToggle.background = pillDrawable(palette.accentSoft, 12f)
-        viewBinding.btnPreviewRawToggle.setTextColor(palette.accent)
-        viewBinding.btnPreviewDiscard.background = pillDrawable(palette.specialKeyBackground, 12f)
+        viewBinding.btnPreviewRawToggle.background = pillDrawable(palette.accentSoft, 10f)
+        viewBinding.btnPreviewRawToggle.setTextColor(palette.keyLabel)
+        viewBinding.btnPreviewDiscard.background = pillDrawable(palette.specialKeyBackground, 10f)
         viewBinding.btnPreviewDiscard.setTextColor(palette.secondaryLabel)
-        viewBinding.btnPreviewInsert.background = pillDrawable(palette.accent, 12f)
+        viewBinding.btnPreviewInsert.background = pillDrawable(palette.accent, 10f)
         viewBinding.btnPreviewInsert.setTextColor(palette.onAccent)
 
-        viewBinding.tvLangBadge.background = pillDrawable(palette.accentSoft, 14f)
-        viewBinding.tvLangBadge.setTextColor(palette.accent)
+        // Quiet text-only utility styling (no pill clutter)
+        viewBinding.tvLangBadge.setTextColor(palette.secondaryLabel)
         viewBinding.tvLangBadge.text = prefs.selectedLanguage.shortBadge
-
-        viewBinding.tvRawToggle.background = pillDrawable(palette.accentSoft, 12f)
-        viewBinding.tvRawToggle.setTextColor(palette.accent)
+        viewBinding.tvRawToggle.setTextColor(palette.keyLabel)
 
         viewBinding.btnTools.imageTintList = ColorStateList.valueOf(palette.secondaryLabel)
         viewBinding.btnClipboard.imageTintList = ColorStateList.valueOf(
-            if (activePanel == ActivePanel.CLIPBOARD) palette.accent else palette.secondaryLabel,
+            if (activePanel == ActivePanel.CLIPBOARD) palette.keyLabel else palette.secondaryLabel,
         )
-        viewBinding.btnUndo.setTextColor(palette.accent)
-        viewBinding.btnUndo.iconTint = ColorStateList.valueOf(palette.accent)
+        viewBinding.btnUndo.setTextColor(palette.keyLabel)
+        viewBinding.btnUndo.iconTint = ColorStateList.valueOf(palette.keyLabel)
         viewBinding.tvDictationStatus.setTextColor(palette.secondaryLabel)
 
         viewBinding.voiceWaveView.setPalette(palette)
@@ -375,12 +362,9 @@ class OpenWhisprIMEService :
     private fun refreshVoiceButtonStyle() {
         val btn = binding?.btnVoice ?: return
         val isRecording = recorder.isRecording
-        btn.background = GradientDrawable().apply {
-            shape = GradientDrawable.OVAL
-            setColor(if (isRecording) activePalette.recording else activePalette.accentSoft)
-        }
+        btn.background = null
         btn.imageTintList = ColorStateList.valueOf(
-            if (isRecording) activePalette.onAccent else activePalette.accent,
+            if (isRecording) activePalette.recording else activePalette.keyLabel,
         )
         btn.setImageResource(if (isRecording) R.drawable.ic_stop else R.drawable.ic_whispr_voice)
         btn.contentDescription = getString(if (isRecording) R.string.cd_voice_stop else R.string.cd_voice_button)
@@ -540,11 +524,35 @@ class OpenWhisprIMEService :
         val viewBinding = binding ?: return
         viewBinding.voiceWaveView.setMode(mode)
         if (mode == VoiceWaveView.Mode.IDLE) {
-            viewBinding.voiceWaveView.visibility = View.GONE
-            viewBinding.tvDictationStatus.visibility = View.VISIBLE
+            viewBinding.voiceWaveView.animate().cancel()
+            viewBinding.idleBarContent.animate().cancel()
+            viewBinding.voiceWaveView.animate()
+                .alpha(0f)
+                .setDuration(150L)
+                .withEndAction {
+                    viewBinding.voiceWaveView.visibility = View.GONE
+                }
+                .start()
+            viewBinding.idleBarContent.visibility = View.VISIBLE
+            viewBinding.idleBarContent.animate()
+                .alpha(1f)
+                .setDuration(180L)
+                .start()
         } else {
-            viewBinding.tvDictationStatus.visibility = View.GONE
+            viewBinding.voiceWaveView.animate().cancel()
+            viewBinding.idleBarContent.animate().cancel()
+            viewBinding.idleBarContent.animate()
+                .alpha(0f)
+                .setDuration(120L)
+                .withEndAction {
+                    viewBinding.idleBarContent.visibility = View.INVISIBLE
+                }
+                .start()
             viewBinding.voiceWaveView.visibility = View.VISIBLE
+            viewBinding.voiceWaveView.animate()
+                .alpha(1f)
+                .setDuration(180L)
+                .start()
         }
     }
 
@@ -569,12 +577,7 @@ class OpenWhisprIMEService :
 
     private fun setIdlePrompt() {
         statusOpensApp = false
-        binding?.tvDictationStatus?.text = getString(
-            when (prefs.dictationMode) {
-                DictationMode.TAP_TO_SPEAK -> R.string.ime_status_tap
-                DictationMode.HOLD_TO_SPEAK -> R.string.ime_status_hold
-            },
-        )
+        binding?.tvDictationStatus?.text = ""
     }
 
     private fun showSetupStatus(msg: String) {
